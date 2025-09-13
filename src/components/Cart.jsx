@@ -1,8 +1,17 @@
 import {useContext} from "react"
 import { Cartcontext } from "../store/context-store";
-export default function Cart({  onUpdateItemQuantity }) {
+
+
+
+export default function Cart() {
+
+const updatedCartItem = useContext(Cartcontext)
 
 const cartCtx = useContext(Cartcontext);
+
+const {onUpdateCart} = updatedCartItem
+
+
 
   const totalPrice = cartCtx.items.reduce(
     (acc, item) => acc + item.price * item.quantity,
@@ -25,11 +34,11 @@ const cartCtx = useContext(Cartcontext);
                   <span> ({formattedPrice})</span>
                 </div>
                 <div className="cart-item-actions">
-                  <button onClick={() => onUpdateItemQuantity(item.id, -1)}>
+                  <button onClick={() => onUpdateCart(item.id, -1)}>
                     -
                   </button>
                   <span>{item.quantity}</span>
-                  <button onClick={() => onUpdateItemQuantity(item.id, 1)}>
+                  <button onClick={() => onUpdateCart(item.id, 1)}>
                     +
                   </button>
                 </div>

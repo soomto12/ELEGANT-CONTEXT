@@ -1,11 +1,14 @@
 import { useRef } from 'react';
-
+import { useContext } from 'react';
+import { Cartcontext } from '../store/context-store.jsx';
 import CartModal from './CartModal.jsx';
 
-export default function Header({ cart, onUpdateCartItemQuantity }) {
+export default function Header() {
+  const cartCtx = useContext(Cartcontext)
+  const {items} = cartCtx
   const modal = useRef();
 
-  const cartQuantity = cart.items.length;
+  const cartQuantity = items.length;
 
   function handleOpenCartClick() {
     modal.current.open();
@@ -26,8 +29,8 @@ export default function Header({ cart, onUpdateCartItemQuantity }) {
     <>
       <CartModal
         ref={modal}
-        cartItems={cart.items}
-        onUpdateCartItemQuantity={onUpdateCartItemQuantity}
+        cartItems={items}
+        
         title="Your Cart"
         actions={modalActions}
       />
